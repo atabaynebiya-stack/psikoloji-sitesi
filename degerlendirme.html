@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr"
+<head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        .kutu{
+            max-width: 700px;
+            margin: 24px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            border-left: 4px solid #f6b7f5;
+        }
+        .soru {
+            margin-bottom: 18px;
+            padding: 12px;
+            background-color: #f8fafc;
+            border-radius: 8px;
+        }
+        .buton {
+            background-color: #d28fcf;
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="kutu">
+        <h1>Kendini Değerlendir</h1>
+        <p> Her soruya 1 ile 5 arasında puan veriniz (1= Hiç, 5=Her zaman).En düşük puan verdiğin alana göre seni ilgili sayfaya yönlendirelim</p>
+
+        <form id="soruFormu">
+            <div class="soru"
+            <p><strong>Soru 1:</strong>Zorlandığımda veya hata yaptığımda kendime sert davranmak yerine anlayış gösterebiliyorum.</p>
+            <label><input type="radio" name="s1" value="1" required /> 1</label>
+            <label><input type="radio" name="s1" value="2" /> 2</label>
+            <label><input type="radio" name="s1" value="3" /> 3</label>
+            <label><input type="radio" name="s1" value="4" /> 4</label>
+            <label><input type="radio" name="s1" value="5" /> 5</label>
+        </div>
+
+        <div class="soru">
+            <p><strong>Soru 2:</strong>Öfkelendiğimde veya kaygılandığımda tepki vermeden önce hangi duguyu hissetiğimi fark edebiliyorum.</p>
+            <label><input type="radio" name="s2" value="1" required /> 1</label>
+            <label><input type="radio" name="s2" value="2" />   2</label>
+            <label><input type="radio" name="s2" value="3" /> 3</label>
+            <label><input type="radio" name="s2" value="4" /> 4</label>
+            <label><input type="radio" name="s2" value="5" /> 5</label>
+        </div>
+         
+        <div class="soru">
+            <p><strong>Soru 3:</strong> Kontrol edemediğim olaylara takılmak yerine kendi yapabieceğim küçük adımlara odaklanıyorum.</p>
+            <label><input type="radio" name="s3" value="1" required /> 1</label>
+            <label><input type="radio" name="s3" value="2" /> 2</label>
+            <label><input type="radio" name="s3" value="3" /> 3</label>
+            <label><input type="radio" name="s3" value="4" /> 4</label>
+            <label><input type="radio" name="s3" value="5" /> 5</label>
+        </div>
+
+        <div class="soru">
+            <p><strong>Soru 4:</strong>Zihnimden hızlıca oluşan olumsuz düşünceleri hemen doğru kabul etmek yerine sorgulayabiliyorum.</p>
+            <label><input type="radio" name="s4" value="1" required /> 1</label>
+            <label><input type="radio" name="s4" value="2" /> 2</label>
+            <label><input type="radio" name="s4" value="3" /> 3</label>
+            <label><input type="radio" name="s4" value="4" /> 4</label>
+            <label><input type="radio" name="s4" value="5" /> 5</label> 
+        </div>
+        
+        <button type="submit" class="buton">Sonucumu Göster</button>
+        </from>
+
+    <div id="sonucKutusu" class="sonuc">
+        <h2 id="sonucBaslik"></h2>
+        <p id="sonucAciklama"></p>
+        <a id="sonucLink" href="#">İlgili Sayfaya Git</a>
+    </div>
+
+    <p><a href="index.html">Ana Sayfaya Dön</a></p>
+</div>
+<script>
+    const konular= [
+      {
+        id: "s1",
+        baslik: "İyi Hissetmek Sayfasına Göz Atabilirsin",
+        aciklama: "Kendine karşı iç sesini yumuşatmak ve zor anlarda kendini suçlamamak sana iyi gelebilir.",
+        link: "iyi-hissetmek.html"
+      },
+      {
+        id: "s2",
+        baslik: "Duygusal Zeka Sayfasına Göz Atabilirisin",
+        aciklama:"Duygularını tanımak ve fark etmek tepkilerini daha dengeli yönetmene yardımcı olur.",
+        link:"duygusal-zeka.html"
+      },
+      {
+        id:"s3",
+        baslik:"Etkili İnsanların 7 Alışkanlığı Sayfasına Göz Atabilirsiniz",
+        aciklama:"Kontrol edebileceğin küçük adımlara yönelmek günlük düzenini kolaylaştırır.",
+        link: "etkili-insanlar.html"
+      },
+      {
+        id: "s4",
+        baslik: "Aklını En Doğru Şekilde Kullanma Sayfasına Göz Atabilirsin",
+        aciklama: " Zihnindeki otomatik düşünceleri yavaşlatıp sorgulamak daha net kararlar almanı sağlar",
+        link: "aklini-kullanma.html"
+      }
+    ];
+
+    document.getElementById("soruFormu").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const puanliKonular = konular.map(function (k) {
+            const secilen = document.querySelector(`input[name="${k.id}"]:checked`);
+            return {
+            id:k.id,
+            baslik:k.baslik,
+            aciklama:k.aciklama,
+            link:k.link,
+                puan: Number(secilen ? secilen.value: 0)
+            };
+        });
+         
+        puanliKonular.sort((a, b) => a.puan - b.puan);
+        const enDusuk = puanliKonular[0];
+
+        document.getElementById("sonucBaslik").textContent = enDusuk.baslik;
+        document.getElementById("sonucAciklama").textContent = enDusuk.aciklama;
+
+        const linkEtiketi = document.getElementById("sonucLink");
+        linkEtiketi.href = enDusuk.link;
+        linkEtiketi.textContent = enDusuk.baslik;
+
+        document.getElementById("sonucKutusu").style.display = "block";
+    }) ;
+</script>
+</body>
+</html>
